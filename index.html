@@ -3680,15 +3680,16 @@ const waMsg = encodeURIComponent(`${headerInfo}${customerInfo}\n\n${itemsText}\n
         };
 
         if (sb) {
-            await sb.from('delivery_calculations').insert([{
-                lat: userLat,
-                lng: userLng,
-                distance_one_way: usedDistance,
-                distance_round_trip: roundTrip,
-                cost: cost,
-                is_estimated: !roadDistance
-            }]);
-        }
+    await sb.from('delivery_calculations').insert([{
+        lat: userLat,
+        lng: userLng,
+        distance_one_way: usedDistance,
+        distance_round_trip: roundTrip,
+        cost: cost,
+        is_estimated: !roadDistance,
+        branch: (activeBranch || BRANCH_CONFIG.MULTAN).id  // ADD THIS
+    }]);
+}
 
         document.getElementById('calc-loading-state').style.display = 'none';
         document.getElementById('calc-result-state').style.display = 'block';
